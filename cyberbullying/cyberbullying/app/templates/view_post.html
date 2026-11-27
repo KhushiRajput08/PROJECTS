@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Cyberbullying</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .graph-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .graph-box {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      width: 45%;
+      min-width: 300px;
+      text-align: center;
+    }
+    .dashboard-header {
+      margin-top: 30px;
+    }
+
+    .dashboard-boxes {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 40px auto;
+    max-width: 1200px;
+    gap: 20px;
+  }
+
+  .dashboard-box {
+    flex: 1 1 calc(25% - 20px);
+    color: black;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    font-size: 1.2rem;
+  }
+  </style>
+</head>
+<body>
+
+<!-- Notification Script -->
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script>
+    {% for message in messages %}
+    swal("{{message}}");
+    {% endfor %}
+</script>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Cyberbullying Admin</a>
+    <div class="ms-auto d-flex align-items-center">
+
+              <a href="/admin_home/" class="btn btn-outline-light me-3">Home</a>
+
+              <a href="/view_cyberbullying_post/" class="btn btn-outline-light me-3">View Cyberbullying Post</a>
+      <a href="{% url 'view_rejected_posts' %}" class="btn btn-outline-light me-3">View Rejected Posts</a>
+      <a href="/post_list/" class="btn btn-outline-light me-3">View Posts</a>
+      <a href="/view_user/" class="btn btn-outline-light me-3">View Users</a>
+      <a href="/review_list/" class="btn btn-outline-light me-3">View Comments</a>
+      <a href="/logout/" class="btn btn-outline-danger">Logout</a>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Dashboard Content -->
+<div class="container dashboard-header text-center">
+  <h1 class="mt-4">Post Details</h1>
+  <p class="lead"></p>
+</div>
+
+
+<div class="container my-5" style="border: 5px solid; padding: 20px;">
+
+    <h3 class="mb-4">All Posts</h3>
+
+    <table class="table table-hover">
+        <thead>
+        <tr>
+            <th>Post ID</th>
+            <th>Posted By</th>
+            <th>Content</th>
+            <th>Image</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for p in post_data %}
+        <tr>
+            <td>{{ p.post_id }}</td>
+            <td>{{ p.posted_by }}</td>
+            <td>{{ p.content }}</td>
+
+            <td>
+                {% if p.image %}
+                    <img src="{{ p.image }}" width="80" height="80">
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+
+            <td>{{ p.date }}</td>
+
+            <td>
+                <a href="{% url 'delete_post_by_admin' p.post_id %}"
+                   class="btn btn-danger"
+                   onclick="return confirm('Are you sure you want to delete this post?');">
+                   Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
